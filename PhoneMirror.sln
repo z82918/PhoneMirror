@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{54E450FE-5D99-4BAD-B48F-A84B84DA0EA4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoneMirror.Core", "src\PhoneMirror.Core\PhoneMirror.Core.csproj", "{97A4F390-53BC-4F41-BAB3-E50BBD31D072}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoneMirror.Media", "src\PhoneMirror.Media\PhoneMirror.Media.csproj", "{EB430A71-9FDC-430E-8117-7238F82ED46A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoneMirror.App", "src\PhoneMirror.App\PhoneMirror.App.csproj", "{610993D3-A441-412C-ACDB-51FE9FD08535}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{97A4F390-53BC-4F41-BAB3-E50BBD31D072}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97A4F390-53BC-4F41-BAB3-E50BBD31D072}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97A4F390-53BC-4F41-BAB3-E50BBD31D072}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97A4F390-53BC-4F41-BAB3-E50BBD31D072}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB430A71-9FDC-430E-8117-7238F82ED46A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB430A71-9FDC-430E-8117-7238F82ED46A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB430A71-9FDC-430E-8117-7238F82ED46A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB430A71-9FDC-430E-8117-7238F82ED46A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{610993D3-A441-412C-ACDB-51FE9FD08535}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{610993D3-A441-412C-ACDB-51FE9FD08535}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{610993D3-A441-412C-ACDB-51FE9FD08535}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{610993D3-A441-412C-ACDB-51FE9FD08535}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{97A4F390-53BC-4F41-BAB3-E50BBD31D072} = {54E450FE-5D99-4BAD-B48F-A84B84DA0EA4}
+		{EB430A71-9FDC-430E-8117-7238F82ED46A} = {54E450FE-5D99-4BAD-B48F-A84B84DA0EA4}
+		{610993D3-A441-412C-ACDB-51FE9FD08535} = {54E450FE-5D99-4BAD-B48F-A84B84DA0EA4}
+	EndGlobalSection
+EndGlobal

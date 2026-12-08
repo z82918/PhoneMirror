@@ -1,0 +1,27 @@
+# Build artifacts
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+
+# Large native runtimes (download separately, see README)
+libs/
+
+# Third-party reference clone (has its own .git)
+reference/
+
+# Generated icon source (keep app.ico / app-256.png / make-ico.ps1)
+icon/icon-src.jpg
+
+# Temp files
+*.zip
+*.7z
+*.log
+result.txt
+.vs/
+
+# Runtime dumps
+PhoneMirrorAudio/
+PhoneMirrorMirror/

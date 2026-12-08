@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>PhoneMirror.App</RootNamespace>
+    <AssemblyName>PhoneMirror</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>..\..\icon\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PhoneMirror.Core\PhoneMirror.Core.csproj" />
+    <ProjectReference Include="..\PhoneMirror.Media\PhoneMirror.Media.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- FFmpeg runtime: only the libraries used for H.264 / AAC / ALAC decoding -->
+    <None Include="..\..\libs\ffmpeg\avcodec-62.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>ffmpeg\avcodec-62.dll</Link>
+    </None>
+    <None Include="..\..\libs\ffmpeg\avutil-60.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>ffmpeg\avutil-60.dll</Link>
+    </None>
+    <None Include="..\..\libs\ffmpeg\swresample-6.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>ffmpeg\swresample-6.dll</Link>
+    </None>
+    <None Include="..\..\libs\ffmpeg\swscale-9.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>ffmpeg\swscale-9.dll</Link>
+    </None>
+  </ItemGroup>
+
+</Project>

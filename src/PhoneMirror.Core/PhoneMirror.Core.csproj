@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+    <RootNamespace>AirPlay</RootNamespace>
+    <AssemblyName>PhoneMirror.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Makaretu.Dns.Multicast" Version="0.27.0" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.6.1" />
+    <PackageReference Include="Chaos.NaCl.Core" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\table_s1.bin" />
+    <EmbeddedResource Include="Resources\table_s2.bin" />
+    <EmbeddedResource Include="Resources\table_s3.bin" />
+    <EmbeddedResource Include="Resources\table_s4.bin" />
+    <EmbeddedResource Include="Resources\table_s5.bin" />
+    <EmbeddedResource Include="Resources\table_s6.bin" />
+    <EmbeddedResource Include="Resources\table_s7.bin" />
+    <EmbeddedResource Include="Resources\table_s8.bin" />
+    <EmbeddedResource Include="Resources\table_s9.bin" />
+    <EmbeddedResource Include="Resources\table_s10.bin" />
+  </ItemGroup>
+
+</Project>
