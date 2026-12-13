@@ -1,50 +1,52 @@
 using System.Runtime.InteropServices;
 using FFmpeg.AutoGen;
 
-// Try several AAC-ELD AudioSpecificConfig candidates against the real
-// FFmpeg decoder to find which one avcodec_open2 accepts.
+// Verify the ALAC QuickTime atom opens with the FFmpeg ALAC decoder.
 unsafe class Program
 {
     static void Main()
     {
         ffmpeg.RootPath = @"D:\我的工作\其他项目\手机投屏\libs\ffmpeg";
 
-        byte[][] candidates =
+        var cookie = BuildAtom();
+        Console.WriteLine("cookie: " + BitConverter.ToString(cookie));
+
+        var codec = ffmpeg.avcodec_find_decoder(AVCodecID.AV_CODEC_ID_ALAC);
+        var ctx = ffmpeg.avcodec_alloc_context3(codec);
+        ctx->extradata_size = cookie.Length;
+        ctx->extradata = (byte*)ffmpeg.av_mallocz((ulong)(cookie.Length + ffmpeg.AV_INPUT_BUFFER_PADDING_SIZE));
+        Marshal.Copy(cookie, 0, (IntPtr)ctx->extradata, cookie.Length);
+
+        var ret = ffmpeg.avcodec_open2(ctx, codec, null);
+        Console.WriteLine($"ALAC atom 36B -> open2 {ret} ({(ret == 0 ? "OK" : "fail")})");
+        if (ret == 0)
         {
-            new byte[] { 0xF8, 0xE8, 0x54, 0x20 }, // escape AOT39, sbr=1, full ELD cfg
-            new byte[] { 0xF8, 0xE8, 0x50, 0x00 },
-            new byte[] { 0xF8, 0xE8, 0x50, 0x20 },
-            new byte[] { 0xF8, 0xE8, 0x40, 0x00 },
-            new byte[] { 0xF8, 0xE8, 0x20, 0x00 },
-            new byte[] { 0xF8, 0xE8, 0x00, 0x00 },
-            new byte[] { 0xF8, 0xE8 },             // minimal: AOT39 only
-            new byte[] { 0x12, 0x10 },             // AAC-LC 44100 stereo (sanity check)
-        };
-
-        foreach (var cand in candidates)
-        {
-            var codec = ffmpeg.avcodec_find_decoder(AVCodecID.AV_CODEC_ID_AAC);
-            var ctx = ffmpeg.avcodec_alloc_context3(codec);
-            ctx->extradata_size = cand.Length;
-            ctx->extradata = (byte*)ffmpeg.av_mallocz((ulong)(cand.Length + ffmpeg.AV_INPUT_BUFFER_PADDING_SIZE));
-            Marshal.Copy(cand, 0, (IntPtr)ctx->extradata, cand.Length);
-
-            var ret = ffmpeg.avcodec_open2(ctx, codec, null);
-            Console.WriteLine($"ASC {string.Join(" ", cand.Select(b => b.ToString("X2")))} -> open2 {ret} ({err(ret)})");
-
-            if (ret == 0)
-            {
-                // Also verify config parse results
-                Console.WriteLine($"   sample_rate={ctx->sample_rate} ch={ctx->ch_layout.nb_channels} fmt={ctx->sample_fmt}");
-            }
-            ffmpeg.avcodec_free_context(&ctx);
+            Console.WriteLine($"   channels={ctx->ch_layout.nb_channels} sample_fmt={ctx->sample_fmt}");
         }
+        ffmpeg.avcodec_free_context(&ctx);
     }
 
-    static string err(int code)
+    static byte[] BuildAtom()
     {
-        var buf = stackalloc byte[256];
-        ffmpeg.av_strerror(code, buf, 256);
-        return Marshal.PtrToStringAnsi((IntPtr)buf);
+        var cookie = new byte[36];
+        void PutBE(int offset, int value, int size)
+        {
+            for (var i = 0; i < size; i++) cookie[offset + i] = (byte)((value >> (8 * (size - 1 - i))) & 0xff);
+        }
+        PutBE(0, 36, 4);           // atom size
+        PutBE(4, 0x616C6163, 4);   // tag "alac"
+        PutBE(8, 0, 4);            // version
+        PutBE(12, 352, 4);         // samples per frame
+        cookie[16] = 0;            // compat version
+        cookie[17] = 16;           // sample size
+        cookie[18] = 40;           // history mult
+        cookie[19] = 10;           // initial history
+        cookie[20] = 14;           // rice limit
+        cookie[21] = 2;            // channels
+        PutBE(22, 255, 2);         // max run
+        PutBE(24, 0, 4);           // max frame size
+        PutBE(28, 0, 4);           // avg bitrate
+        PutBE(32, 44100, 4);       // sample rate
+        return cookie;
     }
 }

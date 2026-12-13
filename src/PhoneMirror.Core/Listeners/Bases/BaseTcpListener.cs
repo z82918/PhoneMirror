@@ -66,18 +66,32 @@ namespace AirPlay.Listeners
 
         private async Task AcceptClientsAsync(CancellationToken cancellationToken)
         {
-            _listener.Start();
-
-            while (!cancellationToken.IsCancellationRequested)
+            try
             {
-                var client = await _listener.AcceptTcpClientAsync().ConfigureAwait(false);
-                var task = HandleClientAsync(client, cancellationToken);
+                _listener.Start();
 
-                var remoteEndpoint = client.Client.RemoteEndPoint.ToString();
-                if (!_connections.TryAdd(remoteEndpoint, task))
+                while (!cancellationToken.IsCancellationRequested)
                 {
-                    client.Close();
+                    TcpClient client;
+                    try
+                    {
+                        client = await _listener.AcceptTcpClientAsync().ConfigureAwait(false);
+                    }
+                    catch (ObjectDisposedException) { break; }   // listener stopped concurrently
+                    catch (SocketException) { break; }           // listener closed concurrently
+
+                    var task = HandleClientAsync(client, cancellationToken);
+
+                    var remoteEndpoint = client.Client.RemoteEndPoint.ToString();
+                    if (!_connections.TryAdd(remoteEndpoint, task))
+                    {
+                        client.Close();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Accept loop ended: {ex.Message}");
             }
         }
 

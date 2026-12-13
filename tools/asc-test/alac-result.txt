@@ -1,0 +1,3 @@
+﻿cookie: 00-00-00-24-61-6C-61-63-00-00-00-00-00-00-01-60-00-10-28-0A-0E-02-00-FF-00-00-00-00-00-00-00-00-00-00-AC-44
+ALAC atom 36B -> open2 0 (OK)
+   channels=2 sample_fmt=AV_SAMPLE_FMT_S16P

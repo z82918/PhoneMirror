@@ -255,11 +255,17 @@ namespace PhoneMirror.Media
         }
 
         /// <summary>
-        /// Build the 24-byte ALAC magic cookie expected by the FFmpeg ALAC decoder.
+        /// Build the 36-byte ALAC QuickTime atom expected as extradata by the
+        /// FFmpeg ALAC decoder:
+        /// [0..3] atom size (36) / [4..7] "alac" / [8..11] version 0 /
+        /// [12..15] samples per frame / [16] compat version / [17] sample size /
+        /// [18] history mult (40) / [19] initial history (10) / [20] rice limit (14) /
+        /// [21] channels / [22..23] maxRun (255) / [24..27] max frame size /
+        /// [28..31] avg bitrate / [32..35] sample rate.
         /// </summary>
         private static byte[] BuildAlacCookie(int frameLength, int channels, int bitDepth, int sampleRate)
         {
-            var cookie = new byte[24];
+            var cookie = new byte[36];
             void PutBE(int offset, int value, int size)
             {
                 for (var i = 0; i < size; i++)
@@ -268,17 +274,20 @@ namespace PhoneMirror.Media
                 }
             }
 
-            PutBE(0, frameLength, 4);      // max samples per frame
-            cookie[4] = 0;                 // compatible version
-            cookie[5] = (byte)bitDepth;    // bit depth
-            cookie[6] = 40;                // rice param pb
-            cookie[7] = 10;                // rice param mb
-            cookie[8] = 14;                // rice param kb
-            cookie[9] = (byte)channels;    // channels
-            PutBE(10, 255, 2);             // max run
-            PutBE(12, 0, 4);               // max frame bytes
-            PutBE(16, 0, 4);               // avg bitrate
-            PutBE(20, sampleRate, 4);      // sample rate
+            PutBE(0, 36, 4);               // atom size
+            PutBE(4, 0x616C6163, 4);       // tag "alac"
+            PutBE(8, 0, 4);                // tag version
+            PutBE(12, frameLength, 4);     // samples per frame
+            cookie[16] = 0;                // compatible version
+            cookie[17] = (byte)bitDepth;   // sample size
+            cookie[18] = 40;               // history mult
+            cookie[19] = 10;               // initial history
+            cookie[20] = 14;               // rice param limit
+            cookie[21] = (byte)channels;   // channels
+            PutBE(22, 255, 2);             // max run
+            PutBE(24, 0, 4);               // max coded frame size
+            PutBE(28, 0, 4);               // average bitrate
+            PutBE(32, sampleRate, 4);      // sample rate
             return cookie;
         }
 

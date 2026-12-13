@@ -177,15 +177,17 @@ namespace AirPlay.Listeners
 
                 if (packet.Length >= 12)
                 {
-                    InitAesCbcCipher(session.DecryptedAesKey, session.EcdhShared, session.AesIv);
+                    try
+                    {
+                        InitAesCbcCipher(session.DecryptedAesKey, session.EcdhShared, session.AesIv);
 
-                    bool no_resend = false;
-                    int buf_ret;
-                    byte[] audiobuf;
-                    int audiobuflen = 0;
-                    uint timestamp = 0;
+                        bool no_resend = false;
+                        int buf_ret;
+                        byte[] audiobuf;
+                        int audiobuflen = 0;
+                        uint timestamp = 0;
 
-                    buf_ret = RaopBufferQueue(_raopBuffer, packet, (ushort)dret, session);
+                        buf_ret = RaopBufferQueue(_raopBuffer, packet, (ushort)dret, session);
 
                     // Stall recovery: if the queue holds entries but the head has
                     // not advanced for a while (missing packet never resent),
@@ -227,6 +229,12 @@ namespace AirPlay.Listeners
                     if (!no_resend)
                     {
                         RaopBufferHandleResends(_raopBuffer, _cSocket, _controlSequenceNumber);
+                    }
+                    }
+                    catch (Exception ex)
+                    {
+                        // Keep the audio receive loop alive no matter what
+                        Console.WriteLine($"Audio packet processing failed: {ex.Message}");
                     }
                 }
 
@@ -339,12 +347,17 @@ namespace AirPlay.Listeners
 #endif
             /* RAW -> PCM */
             var length = _decoder.GetOutputStreamLength();
+            if (length <= 0)
+            {
+                // Never feed a negative size to array allocation
+                length = RAOP_PACKET_LENGTH;
+            }
             var output = new byte[length];
 
             var res = _decoder.DecodeFrame(raw, ref output, length);
             if (res != 0)
             {
-                output = new byte[length];
+                output = new byte[Math.Max(length, 1)];
                 Console.WriteLine($"Decoding error. Decoder: {_decoder.Type} Code: {res}");
             }
 
