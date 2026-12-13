@@ -25,3 +25,8 @@ result.txt
 # Runtime dumps
 PhoneMirrorAudio/
 PhoneMirrorMirror/
+
+watt-setup.exe
+watt-rel*.json
+crash.log
+mirror*.log
